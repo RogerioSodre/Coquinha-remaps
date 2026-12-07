@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0e0f12" />
+  <meta name="description" content="Simule o valor do serviço de calibração eletrônica da sua moto e consulte disponibilidade pelo WhatsApp com a Coquinha Remaps." />
+  <title>COQUINHA REMAPS | Performance &amp; Calibração Eletrônica</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Chakra Petch"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          },
+          colors: {
+            racing: {
+              500: '#ff2a2a',
+              600: '#e01b1b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .carbon-bg {
+      background-color: #0e0f12;
+      background-image:
+        linear-gradient(27deg, #15171c 5px, transparent 5px),
+        linear-gradient(207deg, #15171c 5px, transparent 5px),
+        linear-gradient(27deg, #1c1f26 5px, transparent 5px),
+        linear-gradient(207deg, #1c1f26 5px, transparent 5px),
+        linear-gradient(90deg, #121317 10px, transparent 10px),
+        linear-gradient(#121317 25%, #0d0e11 25%, #0d0e11 50%, transparent 50%, transparent 75%, #181a20 75%, #181a20);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 0, 10px -10px, 0 10px, 0 0, 0 0;
+    }
+    .carbon-card {
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,.06), transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0, rgba(255,255,255,.025) 2px, rgba(0,0,0,.35) 2px, rgba(0,0,0,.35) 4px),
+        linear-gradient(145deg, #16181d 0%, #0d0e11 100%);
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: 0 20px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .brushed-aluminum {
+      background: linear-gradient(180deg, #2b2f38 0%, #1b1e24 100%);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+    }
+    .option-btn.active {
+      border-color: #ff2a2a;
+      background: linear-gradient(145deg, rgba(255,42,42,.18), rgba(20,22,27,.95));
+      box-shadow: 0 0 20px rgba(255,42,42,.2);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 16px rgba(34,197,94,.25); }
+      50% { box-shadow: 0 0 26px rgba(34,197,94,.45); }
+    }
+    .whatsapp-pulse { animation: pulseGlow 2.4s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body class="carbon-bg min-h-screen text-zinc-100 font-sans antialiased selection:bg-racing-500 selection:text-white">
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-black/75 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+      <a href="#inicio" class="flex items-center gap-3" aria-label="Coquinha Remaps - início">
+        <div class="brushed-aluminum flex h-10 w-10 items-center justify-center rounded-lg border border-racing-500/60" aria-hidden="true">
+          <svg class="h-6 w-6 text-racing-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div>
+          <span id="brandNameHeader" class="block font-display text-xl font-bold uppercase leading-none tracking-wider text-white">COQUINHA REMAPS</span>
+          <span class="text-[11px] uppercase tracking-[.22em] text-zinc-400">Calibração eletrônica</span>
+        </div>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-zinc-300 md:flex" aria-label="Navegação principal">
+        <a href="#simulador" class="transition hover:text-white">Simulador</a>
+        <a href="#bancada" class="transition hover:text-white">Nossa bancada</a>
+      </nav>
+      <a href="#simulador" class="rounded-lg bg-racing-500 px-4 py-2 font-display text-sm font-bold uppercase tracking-wider text-white transition hover:bg-racing-600">Simular preço</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="relative overflow-hidden py-14 md:py-24">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-racing-500/10 via-transparent to-transparent"></div>
+      <div class="relative z-10 mx-auto max-w-6xl px-4 text-center">
+        <div class="brushed-aluminum mb-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-zinc-200">
+          <span class="h-2 w-2 animate-pulse rounded-full bg-racing-500" aria-hidden="true"></span>
+          Orçamento para sua moto
+        </div>
+        <h1 class="mx-auto max-w-4xl font-display text-4xl font-bold uppercase leading-tight tracking-tight text-white sm:text-5xl md:text-6xl">
+          Calibração eletrônica para sua <span class="italic text-racing-500">moto</span>
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+          Escolha o modelo e os serviços desejados para ver uma estimativa. Consulte a disponibilidade e confirme o valor pelo WhatsApp.
+        </p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="#simulador" class="w-full rounded-xl bg-racing-500 px-8 py-4 font-display text-base font-bold uppercase tracking-wider text-white shadow-xl shadow-racing-500/20 transition hover:bg-racing-600 sm:w-auto">Calcular meu remap</a>
+          <a href="#bancada" class="brushed-aluminum w-full rounded-xl px-8 py-4 font-display text-base font-semibold uppercase tracking-wider text-zinc-200 transition hover:border-white/30 sm:w-auto">Conhecer a bancada</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" class="py-12 md:py-16">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mb-10 text-center">
+          <span class="font-display text-sm font-bold uppercase tracking-widest text-racing-500">Configurador interativo</span>
+          <h2 class="mt-1 font-display text-3xl font-bold uppercase text-white md:text-4xl">Monte o remap da sua moto</h2>
+        </div>
+
+        <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          <div class="space-y-6 lg:col-span-7">
+            <section class="carbon-card rounded-2xl p-6" aria-labelledby="step1-title">
+              <div class="mb-4 flex items-center gap-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-racing-500 font-display font-bold text-white" aria-hidden="true">1</span>
+                <h3 id="step1-title" class="font-display text-xl font-bold uppercase text-white">Selecione marca e modelo</h3>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="brandSelect" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">Marca</label>
+                  <select id="brandSelect" class="w-full rounded-xl border border-white/15 bg-zinc-950/90 px-4 py-3 text-white focus:border-racing-500 focus:outline-none">
+                    <option value="honda">Honda</option><option value="triumph">Triumph</option><option value="yamaha">Yamaha</option><option value="kawasaki">Kawasaki</option><option value="shineray">Shineray / SBM</option><option value="outra">Outra marca / modelo</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="modelSelect" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">Modelo da moto</label>
+                  <select id="modelSelect" class="w-full rounded-xl border border-white/15 bg-zinc-950/90 px-4 py-3 text-white focus:border-racing-500 focus:outline-none"></select>
+                </div>
+              </div>
+              <div class="mt-4">
+                <label for="bikeYear" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">Ano da moto (opcional)</label>
+                <input id="bikeYear" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Ex.: 2018" aria-describedby="yearHelp" class="w-full rounded-xl border border-white/15 bg-zinc-950/90 px-4 py-2.5 text-white placeholder-zinc-600 focus:border-racing-500 focus:outline-none sm:w-48" />
+                <p id="yearHelp" class="mt-1 text-xs text-zinc-500">Digite o ano com quatro números.</p>
+              </div>
+              <div id="compatibilityBadge" class="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300" role="status" aria-live="polite"></div>
+            </section>
+
+            <section class="carbon-card rounded-2xl p-6" aria-labelledby="step2-title">
+              <div class="mb-4 flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-racing-500 font-display font-bold text-white" aria-hidden="true">2</span><h3 id="step2-title" class="font-display text-xl font-bold uppercase text-white">Configuração mecânica atual</h3></div>
+              <div id="exhaustGroup" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <button type="button" data-exhaust="Original (com catalisador)" aria-pressed="true" class="option-btn active rounded-xl border border-white/10 bg-zinc-950/70 p-4 text-left transition hover:border-white/30"><span class="block font-display text-sm font-bold uppercase text-white">Original</span><span class="mt-1 block text-xs text-zinc-400">Escape e filtro originais</span></button>
+                <button type="button" data-exhaust="Ponteira esportiva / sem catalisador" aria-pressed="false" class="option-btn rounded-xl border border-white/10 bg-zinc-950/70 p-4 text-left transition hover:border-white/30"><span class="block font-display text-sm font-bold uppercase text-white">Só ponteira / link</span><span class="mt-1 block text-xs text-zinc-400">Informe seu setup na confirmação</span></button>
+                <button type="button" data-exhaust="Escape full + filtro esportivo" aria-pressed="false" class="option-btn rounded-xl border border-white/10 bg-zinc-950/70 p-4 text-left transition hover:border-white/30"><span class="block font-display text-sm font-bold uppercase text-white">Escape full + filtro</span><span class="mt-1 block text-xs text-zinc-400">Fluxo livre completo</span></button>
+              </div>
+            </section>
+
+            <section class="carbon-card rounded-2xl p-6" aria-labelledby="step3-title">
+              <div class="mb-4 flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-racing-500 font-display font-bold text-white" aria-hidden="true">3</span><h3 id="step3-title" class="font-display text-xl font-bold uppercase text-white">O que você quer ativar?</h3></div>
+              <div class="space-y-3">
+                <div class="flex items-start justify-between rounded-xl border border-racing-500/50 bg-racing-500/10 p-4">
+                  <div class="flex items-start gap-3"><input type="checkbox" checked disabled aria-label="Remap Stage 1 incluído" class="mt-1 h-4 w-4 accent-racing-500"><div><p class="font-display text-base font-bold uppercase text-white">Remap Stage 1 (base)</p><p class="mt-0.5 text-xs text-zinc-300">Serviço base incluído na estimativa. O escopo final depende da avaliação da moto.</p></div></div>
+                  <span id="basePriceLabel" class="ml-3 whitespace-nowrap font-display text-sm font-bold text-white"></span>
+                </div>
+                <label class="flex cursor-pointer items-start justify-between rounded-xl border border-white/10 bg-zinc-950/70 p-4">
+                  <span class="flex items-start gap-3"><input type="checkbox" id="optPops" data-name="Pops &amp; Bangs" data-price="100" class="addon-check mt-1 h-4 w-4 accent-racing-500"><span><span class="block font-display text-base font-bold uppercase text-white">Pops &amp; Bangs</span><span class="mt-0.5 block text-xs text-zinc-400">Consulte a compatibilidade e os possíveis impactos no sistema de escape.</span></span></span><span class="ml-3 whitespace-nowrap font-display text-sm font-bold text-racing-500">+ R$ 100</span>
+                </label>
+                <label class="flex cursor-pointer items-start justify-between rounded-xl border border-white/10 bg-zinc-950/70 p-4">
+                  <span class="flex items-start gap-3"><input type="checkbox" id="optLimiter" data-name="Consulta de limitadores" data-price="80" class="addon-check mt-1 h-4 w-4 accent-racing-500"><span><span class="block font-display text-base font-bold uppercase text-white">Ajuste de limitadores</span><span class="mt-0.5 block text-xs text-zinc-400">Sujeito à compatibilidade, avaliação técnica e regras aplicáveis ao uso da moto.</span></span></span><span class="ml-3 whitespace-nowrap font-display text-sm font-bold text-racing-500">+ R$ 80</span>
+                </label>
+                <label class="flex cursor-pointer items-start justify-between rounded-xl border border-white/10 bg-zinc-950/70 p-4">
+                  <span class="flex items-start gap-3"><input type="checkbox" id="optPair" data-name="Avaliação de sonda / sistema PAIR" data-price="50" class="addon-check mt-1 h-4 w-4 accent-racing-500"><span><span class="block font-display text-base font-bold uppercase text-white">Avaliação de sonda / sistema PAIR</span><span class="mt-0.5 block text-xs text-zinc-400">Consulte antes sobre compatibilidade e requisitos de emissões.</span></span></span><span class="ml-3 whitespace-nowrap font-display text-sm font-bold text-racing-500">+ R$ 50</span>
+                </label>
+              </div>
+              <div id="catWarning" class="mt-4 hidden rounded-xl border border-amber-500/40 bg-amber-500/15 p-3.5 text-xs leading-relaxed text-amber-200" role="alert"><strong>Atenção:</strong> você selecionou Pops &amp; Bangs com escape original. Converse com a oficina sobre compatibilidade e possíveis efeitos no catalisador antes de contratar.</div>
+            </section>
+
+            <section class="carbon-card rounded-2xl p-6" aria-labelledby="step4-title">
+              <div class="mb-4 flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-racing-500 font-display font-bold text-white" aria-hidden="true">4</span><h3 id="step4-title" class="font-display text-xl font-bold uppercase text-white">Preferência de dia / turno</h3></div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div><label for="preferredDate" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">Melhor dia</label><input id="preferredDate" type="date" class="w-full rounded-xl border border-white/15 bg-zinc-950/90 px-4 py-2.5 text-white focus:border-racing-500 focus:outline-none"></div>
+                <div><label for="preferredShift" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">Turno</label><select id="preferredShift" class="w-full rounded-xl border border-white/15 bg-zinc-950/90 px-4 py-3 text-white focus:border-racing-500 focus:outline-none"><option value="Manhã (08h às 12h)">Manhã (08h às 12h)</option><option value="Tarde (14h às 18h)">Tarde (14h às 18h)</option><option value="Noite / rolê (após 18h30)">Noite / rolê (após 18h30)</option></select></div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="lg:sticky lg:top-24 lg:col-span-5" aria-label="Resumo do orçamento">
+            <div class="carbon-card rounded-2xl border-t-4 border-t-racing-500 p-6 md:p-8">
+              <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4"><div><span class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Resumo da estimativa</span><h3 id="summaryBikeTitle" class="mt-0.5 font-display text-xl font-bold uppercase text-white" aria-live="polite"></h3></div><span id="compatibilityTag" class="rounded bg-white/10 px-2.5 py-1 text-[11px] uppercase tracking-wider text-zinc-200">Consulta</span></div>
+              <div class="space-y-3 border-b border-white/10 py-5 text-sm">
+                <div class="flex justify-between gap-4"><span class="text-zinc-400">Setup mecânico:</span><span id="summaryExhaust" class="text-right font-medium text-zinc-100"></span></div>
+                <div class="flex justify-between gap-4"><span class="text-zinc-400">Agendamento:</span><span id="summarySchedule" class="text-right font-medium text-zinc-100"></span></div>
+                <div class="pt-2"><span class="mb-2 block text-zinc-400">Serviços:</span><ul id="summaryItems" class="space-y-1.5 text-xs text-zinc-200" aria-live="polite"></ul></div>
+              </div>
+              <div class="flex items-baseline justify-between gap-3 py-6"><div><span class="block text-xs uppercase tracking-widest text-zinc-400">Total estimado</span><span class="text-[11px] text-emerald-400">Confirme o valor com a oficina</span></div><span id="totalPriceDisplay" class="text-right font-display text-4xl font-bold text-white md:text-5xl"></span></div>
+              <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-pulse flex w-full items-center justify-center gap-3 rounded-xl bg-emerald-500 px-6 py-4 font-display text-base font-bold uppercase tracking-wider text-zinc-950 transition hover:bg-emerald-400"><span>Continuar pelo WhatsApp</span></a>
+              <p class="mt-3 text-center text-[11px] leading-relaxed text-zinc-500">A estimativa não confirma disponibilidade nem compatibilidade. O serviço e o valor final dependem de avaliação e confirmação da oficina.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="bancada" class="border-t border-white/10 py-16">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mb-8 text-center"><span class="font-display text-sm font-bold uppercase tracking-widest text-racing-500">Atendimento</span><h2 class="mt-1 font-display text-3xl font-bold uppercase text-white">Como trabalhamos</h2></div>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <article class="carbon-card rounded-2xl p-6"><div class="brushed-aluminum mb-4 flex h-11 w-11 items-center justify-center rounded-xl font-display text-lg font-bold text-racing-500">01</div><h3 class="font-display text-lg font-bold uppercase text-white">Bancada e interfaces</h3><p class="mt-2 text-sm leading-relaxed text-zinc-400">A oficina confirma o método de atendimento e as interfaces adequadas para cada modelo antes do serviço.</p></article>
+          <article class="carbon-card rounded-2xl p-6"><div class="brushed-aluminum mb-4 flex h-11 w-11 items-center justify-center rounded-xl font-display text-lg font-bold text-racing-500">02</div><h3 class="font-display text-lg font-bold uppercase text-white">Arquivo original</h3><p class="mt-2 text-sm leading-relaxed text-zinc-400">Consulte a oficina sobre a possibilidade e as condições de backup do arquivo original da ECU para a sua moto.</p></article>
+          <article class="carbon-card rounded-2xl p-6"><div class="brushed-aluminum mb-4 flex h-11 w-11 items-center justify-center rounded-xl font-display text-lg font-bold text-racing-500">03</div><h3 class="font-display text-lg font-bold uppercase text-white">Avaliação individual</h3><p class="mt-2 text-sm leading-relaxed text-zinc-400">A configuração é discutida conforme o modelo, o estado da moto, o setup mecânico e a finalidade de uso.</p></article>
+        </div>
+        <p class="mx-auto mt-8 max-w-4xl text-center text-xs leading-relaxed text-zinc-500">Os serviços devem respeitar a legislação aplicável, incluindo requisitos de emissões, ruído, segurança e uso em vias públicas. Consulte a oficina antes de contratar qualquer alteração.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-zinc-500"><p id="footerBrand"></p></footer>
+
+  <script>
+    // IMPORTANTE: troque pelo WhatsApp real: código do país + DDD + número, somente números.
+    const CONFIG = {
+      nomeOficina: "COQUINHA REMAPS",
+      whatsappNumero: "5598999999999"
+    };
+
+    const CATALOGO_MOTOS = {
+      honda: [
+        { nome: "Honda CG 160 / Bros 160 / XRE 190 (Keihin)", preco: 250, status: "pronto" },
+        { nome: "Honda CB 250F Twister / CB 300R / XRE 300", preco: 300, status: "pronto" },
+        { nome: "Honda CB 500F / CB 500X / CBR 500R", preco: 450, status: "pronto" },
+        { nome: "Honda CB 600F Hornet / CBR 600F", preco: 550, status: "pronto" },
+        { nome: "Honda CB 650F / CB 650R / CBR 650R", preco: 650, status: "pronto" },
+        { nome: "Honda CB 1000R / CBR 1000RR", preco: 850, status: "pronto" }
+      ],
+      triumph: [
+        { nome: "Triumph Street Triple 675 / 675 R (2013-2017)", preco: 650, status: "pronto" },
+        { nome: "Triumph Street Triple 765 S / R / RS", preco: 750, status: "pronto" },
+        { nome: "Triumph Tiger 800 / Tiger 900", preco: 750, status: "pronto" },
+        { nome: "Triumph Trident 660 / Tiger Sport 660", preco: 650, status: "pronto" },
+        { nome: "Triumph Bonneville / Street Twin / Speed Twin", preco: 700, status: "pronto" }
+      ],
+      yamaha: [
+        { nome: "Yamaha R3 / MT-03 (todos os anos)", preco: 500, status: "consulta" },
+        { nome: "Yamaha MT-07 / MT-09 / XJ6", preco: 700, status: "consulta" },
+        { nome: "Yamaha Fazer 250 / Lander 250 / R15", preco: 350, status: "consulta" }
+      ],
+      kawasaki: [
+        { nome: "Kawasaki Z400 / Ninja 400", preco: 550, status: "consulta" },
+        { nome: "Kawasaki Z650 / Z800 / Z900 / Z1000", preco: 750, status: "consulta" }
+      ],
+      shineray: [
+        { nome: "Shineray SBM 250S (Delphi MT05.3)", preco: 350, status: "pronto" }
+      ],
+      outra: [
+        { nome: "Outro modelo / marca (consultar protocolo)", preco: 500, status: "consulta" }
+      ]
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const brandSelect = $("brandSelect");
+    const modelSelect = $("modelSelect");
+    const bikeYear = $("bikeYear");
+    const compatibilityBadge = $("compatibilityBadge");
+    const compatibilityTag = $("compatibilityTag");
+    const exhaustButtons = document.querySelectorAll("#exhaustGroup .option-btn");
+    const addonChecks = document.querySelectorAll(".addon-check");
+    const catWarning = $("catWarning");
+    const preferredDate = $("preferredDate");
+    const preferredShift = $("preferredShift");
+    const whatsappBtn = $("whatsappBtn");
+    const formatBRL = (value) => new Intl.NumberFormat("pt-BR", {
+      style: "currency", currency: "BRL", maximumFractionDigits: 0
+    }).format(value);
+    let selectedExhaust = "Original (com catalisador)";
+
+    $("brandNameHeader").textContent = CONFIG.nomeOficina;
+    $("footerBrand").textContent = `© ${new Date().getFullYear()} ${CONFIG.nomeOficina} — Calibração Eletrônica & Performance de Motocicletas.`;
+
+    // Impede escolher uma data anterior ao dia de hoje usando a data local do navegador.
+    const today = new Date();
+    const localToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    preferredDate.min = localToday;
+
+    function populateModels() {
+      const models = CATALOGO_MOTOS[brandSelect.value] || [];
+      modelSelect.replaceChildren();
+      models.forEach((moto, index) => {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = moto.nome;
+        modelSelect.appendChild(option);
+      });
+      updateCalculator();
+    }
+
+    exhaustButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        exhaustButtons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        selectedExhaust = button.dataset.exhaust;
+        updateCalculator();
+      });
+    });
+
+    function updateCalculator() {
+      const models = CATALOGO_MOTOS[brandSelect.value] || [];
+      const moto = models[Number(modelSelect.value)] || models[0];
+      if (!moto) return;
+
+      const ready = moto.status === "pronto";
+      compatibilityBadge.className = ready
+        ? "mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300"
+        : "mt-4 flex items-center gap-2 rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 text-xs text-sky-300";
+      compatibilityBadge.replaceChildren();
+      const dot = document.createElement("span");
+      dot.className = ready ? "h-2 w-2 rounded-full bg-emerald-400" : "h-2 w-2 rounded-full bg-sky-400";
+      dot.setAttribute("aria-hidden", "true");
+      const statusText = document.createElement("span");
+      statusText.textContent = ready
+        ? "Protocolo indicado como disponível; confirme a compatibilidade antes de agendar."
+        : "Atendimento sujeito a consulta; confirme o protocolo pelo WhatsApp.";
+      compatibilityBadge.append(dot, statusText);
+      compatibilityTag.textContent = ready ? "Consulte disponibilidade" : "Consulta necessária";
+
+      const year = bikeYear.value.trim();
+      const validYear = year === "" || (/^\d{4}$/.test(year) && Number(year) >= 1900 && Number(year) <= new Date().getFullYear() + 1);
+      bikeYear.setCustomValidity(validYear ? "" : "Digite um ano válido com quatro números.");
+      $("yearHelp").textContent = validYear || year === "" ? "Digite o ano com quatro números." : "Confira o ano: use quatro números, por exemplo 2018.";
+      const yearText = validYear && year ? ` (${year})` : "";
+
+      const popsChecked = $("optPops").checked;
+      catWarning.classList.toggle("hidden", !(popsChecked && selectedExhaust.toLowerCase().includes("original")));
+
+      let total = moto.preco;
+      $("basePriceLabel").textContent = formatBRL(moto.preco);
+      $("summaryBikeTitle").textContent = `${moto.nome}${yearText}`;
+      $("summaryExhaust").textContent = selectedExhaust;
+
+      let scheduleText = preferredShift.value;
+      if (preferredDate.value) {
+        const [yearPart, month, day] = preferredDate.value.split("-");
+        scheduleText = `${day}/${month}/${yearPart} • ${preferredShift.value}`;
+      }
+      $("summarySchedule").textContent = scheduleText;
+
+      const items = [{ name: "Remap Stage 1 (base)", price: moto.preco, addon: false }];
+      const selectedAddons = [];
+      addonChecks.forEach((checkbox) => {
+        if (!checkbox.checked) return;
+        const price = Number(checkbox.dataset.price) || 0;
+        const name = checkbox.dataset.name;
+        total += price;
+        selectedAddons.push(name);
+        items.push({ name, price, addon: true });
+      });
+
+      const list = $("summaryItems");
+      list.replaceChildren();
+      items.forEach((item) => {
+        const row = document.createElement("li");
+        row.className = "flex justify-between gap-3";
+        const label = document.createElement("span");
+        label.textContent = `• ${item.name}`;
+        const price = document.createElement("span");
+        price.className = item.addon ? "whitespace-nowrap font-semibold text-racing-500" : "whitespace-nowrap font-semibold";
+        price.textContent = `${item.addon ? "+ " : ""}${formatBRL(item.price)}`;
+        row.append(label, price);
+        list.appendChild(row);
+      });
+      $("totalPriceDisplay").textContent = formatBRL(total);
+
+      const message = [
+        `Olá! Fiz uma simulação no site da ${CONFIG.nomeOficina}:`,
+        `🏍️ Moto: ${moto.nome}${yearText}`,
+        `🔧 Setup: ${selectedExhaust}`,
+        `⚡ Serviços: Remap Stage 1${selectedAddons.length ? ` + ${selectedAddons.join(" + ")}` : ""}`,
+        `📅 Preferência: ${scheduleText}`,
+        `💰 Valor estimado: ${formatBRL(total)}`,
+        "Quero confirmar a disponibilidade, compatibilidade e o valor final."
+      ].join("\n");
+      const phone = CONFIG.whatsappNumero.replace(/\D/g, "");
+      whatsappBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      whatsappBtn.setAttribute("aria-label", `Continuar pelo WhatsApp com a estimativa de ${formatBRL(total)}`);
+    }
+
+    brandSelect.addEventListener("change", populateModels);
+    modelSelect.addEventListener("change", updateCalculator);
+    bikeYear.addEventListener("input", updateCalculator);
+    preferredDate.addEventListener("change", updateCalculator);
+    preferredShift.addEventListener("change", updateCalculator);
+    addonChecks.forEach((checkbox) => checkbox.addEventListener("change", updateCalculator));
+    populateModels();
+  </script>
+</body>
+</html>
