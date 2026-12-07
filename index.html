@@ -177,6 +177,27 @@
                 <label class="flex cursor-pointer items-start justify-between rounded-xl border border-white/10 bg-zinc-950/70 p-4">
                   <span class="flex items-start gap-3"><input type="checkbox" id="optPair" data-name="Avaliação de sonda / sistema PAIR" data-price="50" class="addon-check mt-1 h-4 w-4 accent-racing-500"><span><span class="block font-display text-base font-bold uppercase text-white">Avaliação de sonda / sistema PAIR</span><span class="mt-0.5 block text-xs text-zinc-400">Consulte antes sobre compatibilidade e requisitos de emissões.</span></span></span><span class="ml-3 whitespace-nowrap font-display text-sm font-bold text-racing-500">+ R$ 50</span>
                 </label>
+                <label class="flex items-start justify-between p-4 rounded-xl border border-white/10 bg-zinc-950/70 hover:border-white/25 transition cursor-pointer">
+                <div class="flex items-start gap-3">
+                  <input type="checkbox" id="optOleo" data-name="Troca de Óleo / Troca de Filtro de AR (Mão de Obra)" data-price="sob consulta" class="addon-check mt-1 accent-racing-500 w-4 h-4">
+                  <div>
+                    <div class="font-display font-bold text-base uppercase text-white">Troca de Óleo e Troca de Filtro de AR.</div>
+                    <p class="text-xs text-zinc-400 mt-0.5">Mão de obra de drenagem, substituição do filtro de ar e abastecimento do novo oleo (cliente pode trazer o óleo e filtro de ar ou consultar disponibilidade).</p>
+                  </div>
+                </div>
+                <span class="font-display font-bold text-racing-500 text-sm whitespace-nowrap ml-3">+ R$ SOB CONSULTA</span>
+              </label>
+
+              <label class="flex items-start justify-between p-4 rounded-xl border border-white/10 bg-zinc-950/70 hover:border-white/25 transition cursor-pointer">
+                <div class="flex items-start gap-3">
+                  <input type="checkbox" id="optPastilha" data-name="Troca de Pastilhas de Freio (Mão de Obra)" data-price="SOB CONSULTA" class="addon-check mt-1 accent-racing-500 w-4 h-4">
+                  <div>
+                    <div class="font-display font-bold text-base uppercase text-white">Troca de Pastilhas de Freio</div>
+                    <p class="text-xs text-zinc-400 mt-0.5">Mão de obra de substituição das pastilhas (necessário o cliente já trazer as pastilhas ou consultar).</p>
+                  </div>
+                </div>
+                <span class="font-display font-bold text-racing-500 text-sm whitespace-nowrap ml-3">+ R$ SOB CONSULTA</span>
+              </label>
               </div>
               <div id="catWarning" class="mt-4 hidden rounded-xl border border-amber-500/40 bg-amber-500/15 p-3.5 text-xs leading-relaxed text-amber-200" role="alert"><strong>Atenção:</strong> você selecionou Pops &amp; Bangs com escape original. Converse com a oficina sobre compatibilidade e possíveis efeitos no catalisador antes de contratar.</div>
             </section>
@@ -185,7 +206,7 @@
               <div class="mb-4 flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-lg bg-racing-500 font-display font-bold text-white" aria-hidden="true">4</span><h3 id="step4-title" class="font-display text-xl font-bold uppercase text-white">Preferência de dia / turno</h3></div>
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div><label for="preferredDate" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">Melhor dia</label><input id="preferredDate" type="date" class="w-full rounded-xl border border-white/15 bg-zinc-950/90 px-4 py-2.5 text-white focus:border-racing-500 focus:outline-none"></div>
-                <div><label for="preferredShift" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">Turno</label><select id="preferredShift" class="w-full rounded-xl border border-white/15 bg-zinc-950/90 px-4 py-3 text-white focus:border-racing-500 focus:outline-none"><option value="Manhã (08h às 12h)">Manhã (08h às 12h)</option><option value="Tarde (14h às 18h)">Tarde (14h às 18h)</option><option value="Noite / rolê (após 18h30)">Noite / rolê (após 18h30)</option></select></div>
+                <div><label for="preferredShift" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">Turno</label><select id="preferredShift" class="w-full rounded-xl border border-white/15 bg-zinc-950/90 px-4 py-3 text-white focus:border-racing-500 focus:outline-none"><option value="Manhã (08h às 12h)">Manhã (08h às 12h)</option><option value="Tarde (14h às 18h)">Tarde (14h às 18h)</option><option value="Noite (após 18h30)">Noite (após 18h30)</option></select></div>
               </div>
             </section>
           </div>
@@ -223,7 +244,6 @@
   <footer class="border-t border-white/10 py-8 text-center text-xs text-zinc-500"><p id="footerBrand"></p></footer>
 
   <script>
-    // IMPORTANTE: troque pelo WhatsApp real: código do país + DDD + número, somente números.
     const CONFIG = {
       nomeOficina: "COQUINHA REMAPS",
       whatsappNumero: "5598982167382"
@@ -246,19 +266,19 @@
         { nome: "Triumph Bonneville / Street Twin / Speed Twin", preco: 800, status: "pronto" }
       ],
       yamaha: [
-        { nome: "Yamaha R3 / MT-03 (indisponivel no momento)", preco: 700, status: "consulta" },
-        { nome: "Yamaha MT-07 / MT-09 / XJ6", preco: 850, status: "consulta" },
-        { nome: "Yamaha Fazer 250 / Lander 250 / R15", preco: 750, status: "consulta" }
+        { nome: "Yamaha R3 / MT-03 (indisponivel no momento)", preco: 700, status: "consultar" },
+        { nome: "Yamaha MT-07 / MT-09 / XJ6", preco: 850, status: "consultar" },
+        { nome: "Yamaha Fazer 250 / Lander 250 / R15", preco: 750, status: "consultar" }
       ],
       kawasaki: [
         { nome: "Kawasaki Z400 / Ninja 400", preco: 700, status: "consulta" },
-        { nome: "Kawasaki Z650 / Z800 / Z900 / Z1000", preco: 750, status: "consulta" }
+        { nome: "Kawasaki Z650 / Z800 / Z900 / Z1000", preco: 750, status: "consultar" }
       ],
       shineray: [
-        { nome: "Shineray SBM 250S (Delphi MT05.3)", preco: 750, status: "consulta" }
+        { nome: "Shineray SBM 250S (Delphi MT05.3)", preco: 750, status: "consultar" }
       ],
       outra: [
-        { nome: "Outro modelo / marca (consultar protocolo)", preco: 900, status: "consulta" }
+        { nome: "Outro modelo / marca (consultar protocolo)", preco: 900, status: "consultar" }
       ]
     };
 
