@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dúvidas Frequentes (FAQ) | COQUINHA REMAPS</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['"Chakra Petch"', 'sans-serif'], sans: ['Inter', 'sans-serif'] },
+          colors: { racing: { 500: '#ff2a2a', 600: '#e01b1b' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    .carbon-bg {
+      background-color: #0e0f12;
+      background-image:
+        linear-gradient(27deg, #15171c 5px, transparent 5px),
+        linear-gradient(207deg, #15171c 5px, transparent 5px),
+        linear-gradient(27deg, #1c1f26 5px, transparent 5px),
+        linear-gradient(207deg, #1c1f26 5px, transparent 5px),
+        linear-gradient(90deg, #121317 10px, transparent 10px),
+        linear-gradient(#121317 25%, #0d0e11 25%, #0d0e11 50%, transparent 50%, transparent 75%, #181a20 75%, #181a20);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 0, 10px -10px, 0px 10px, 0 0, 0 0;
+    }
+    .carbon-card {
+      background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.06), transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 2px, rgba(0, 0, 0, 0.35) 2px, rgba(0, 0, 0, 0.35) 4px),
+        linear-gradient(145deg, #16181d 0%, #0d0e11 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .brushed-aluminum {
+      background: linear-gradient(180deg, #2b2f38 0%, #1b1e24 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chevron { transform: rotate(180deg); color: #ff2a2a; }
+  </style>
+</head>
+<body class="carbon-bg text-zinc-100 font-sans antialiased selection:bg-racing-500 selection:text-white min-h-screen flex flex-col">
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-black/75 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg brushed-aluminum flex items-center justify-center border border-racing-500/60">
+          <svg class="w-6 h-6 text-racing-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl tracking-wider uppercase text-white block leading-none">COQUINHA REMAPS</span>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-zinc-400">Central Técnica & FAQ</span>
+        </div>
+      </a>
+      <a href="index.html" class="px-4 py-2 rounded-lg bg-racing-500 hover:bg-racing-600 text-white font-display font-bold text-sm uppercase tracking-wider transition">
+        ← Voltar ao Simulador
+      </a>
+    </div>
+  </header>
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-12 md:py-16 w-full">
+    <div class="text-center mb-10">
+      <span class="text-racing-500 font-display font-bold uppercase tracking-widest text-sm">Transparência Total</span>
+      <h1 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl uppercase text-white mt-1">Perguntas Frequentes</h1>
+      <p class="mt-3 text-zinc-400 text-sm sm:text-base max-w-xl mx-auto">
+        Tudo o que você precisa saber sobre segurança, consumo, escapamento e garantia antes de calibrar sua moto.
+      </p>
+    </div>
+    <div class="space-y-4">
+      <details class="carbon-card rounded-2xl p-6 group" open>
+        <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-lg uppercase text-white">
+          <span>1. O remap estraga o motor ou diminui a vida útil da moto?</span>
+          <svg class="chevron w-5 h-5 text-zinc-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+          Não, quando feito dentro das margens seguras de engenharia. As motos originais vêm com a mistura muito pobre e limitações eletrônicas para atender normas de emissões e ruído. O remap corrige a relação ar/combustível (AFR), deixando o motor trabalhar até mais frio e suave, sem "buracos" na aceleração.
+        </p>
+      </details>
+      <details class="carbon-card rounded-2xl p-6 group">
+        <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-lg uppercase text-white">
+          <span>2. Se eu vender a moto no futuro, consigo voltar para o mapa original?</span>
+          <svg class="chevron w-5 h-5 text-zinc-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+          Sim! Antes de qualquer alteração, fazemos o backup completo do arquivo original da sua central (ECU) identificado pelo chassi. Se você quiser retornar ao padrão de fábrica a qualquer momento, regravamos o arquivo original sem custo adicional.
+        </p>
+      </details>
+      <details class="carbon-card rounded-2xl p-6 group">
+        <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-lg uppercase text-white">
+          <span>3. Posso ativar Pops & Bangs com escapamento original?</span>
+          <svg class="chevron w-5 h-5 text-zinc-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+          Não recomendamos. O catalisador original retém calor e pode superaquecer ou derreter com a queima tardia dos pipocos. Para ativar Pops & Bangs com segurança e som limpo, o ideal é estar com ponteira esportiva sem catalisador ou escapamento Full.
+        </p>
+      </details>
+      <details class="carbon-card rounded-2xl p-6 group">
+        <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-lg uppercase text-white">
+          <span>4. Quanto tempo demora o serviço na bancada?</span>
+          <svg class="chevron w-5 h-5 text-zinc-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+          Para modelos com leitura e gravação via tomada de diagnóstico (OBD2), o processo completo leva em média de 30 a 60 minutos. Em modelos que exigem acesso direto à ECU na bancada, o prazo médio é de 1h30 a 2 horas.
+        </p>
+      </details>
+      <details class="carbon-card rounded-2xl p-6 group">
+        <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-lg uppercase text-white">
+          <span>5. O consumo de combustível aumenta muito?</span>
+          <svg class="chevron w-5 h-5 text-zinc-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+          Em pilotagem normal de cruzeiro, o consumo se mantém praticamente igual ao original (e em alguns casos até melhora devido à eficiência de ignição). O consumo só aumenta quando você exige 100% do acelerador em alta rotação ou aciona o Pops & Bangs constantemente.
+        </p>
+      </details>
+      <details class="carbon-card rounded-2xl p-6 group">
+        <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-lg uppercase text-white">
+          <span>6. Precisa abrir ou furar a central (ECU) da minha moto?</span>
+          <svg class="chevron w-5 h-5 text-zinc-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+          Não! Trabalhamos exclusivamente via porta de diagnóstico (OBD2) ou conexão direta nos pinos externos do conector original (Bench), mantendo o lacre e a vedação original de fábrica da sua ECU 100% intactos.
+        </p>
+      </details>
+    </div>
+    <div class="mt-12 carbon-card rounded-2xl p-8 text-center border-t-4 border-t-racing-500">
+      <h2 class="font-display font-bold text-2xl uppercase text-white">Ainda tem alguma dúvida sobre a sua moto?</h2>
+      <p class="text-sm text-zinc-400 mt-2 mb-6">Simule o valor agora ou chame direto no WhatsApp para tirar dúvidas técnicas sobre o seu modelo.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
